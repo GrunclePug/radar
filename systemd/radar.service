@@ -1,0 +1,16 @@
+[Unit]
+Description=radar: news about coding agents, on Discord
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=@PREFIX@/bin/radar run
+# The agent CLIs that radar asks for usage are often installed in ~/.local/bin.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
+Restart=always
+RestartSec=30
+UMask=0077
+Nice=10
+
+[Install]
+WantedBy=default.target
